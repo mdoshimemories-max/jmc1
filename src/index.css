@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-charcoal font-sans antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-charcoal;
+    line-height: 1.2;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-white rounded;
+  }
+  ::selection {
+    @apply bg-primary/20 text-charcoal;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply btn bg-charcoal text-white hover:bg-charcoal-light;
+  }
+  .btn-outline {
+    @apply btn border border-charcoal/20 bg-white text-charcoal hover:border-primary hover:text-primary;
+  }
+  .btn-whatsapp {
+    @apply btn bg-[#25D366] text-white hover:bg-[#1FB855];
+  }
+  .btn-ghost {
+    @apply btn text-charcoal hover:bg-surface;
+  }
+  .input {
+    @apply w-full rounded-lg border border-charcoal/15 bg-white px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal/40 transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .label {
+    @apply block text-sm font-medium text-charcoal mb-1.5;
+  }
+  .card {
+    @apply rounded-xl bg-white shadow-card border border-charcoal/5;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+  .section-title {
+    @apply font-heading text-2xl sm:text-3xl font-bold text-charcoal;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F5F7FA; }
+::-webkit-scrollbar-thumb { background: #C9E8F8; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #9BD3EF; }
